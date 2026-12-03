@@ -1,0 +1,15 @@
+Agent Threads
+Copyright (c) 2026 NebulaTris. MIT License (see LICENSE).
+
+duck.js and species-plus.js draw the pixel pets. duck.js comes from Pixel HQ
+(https://github.com/bnhan2710/pixel-hq), Copyright (c) 2026 bnhan2710, MIT License, with the
+"every harness" additions from Pixel HQ Plus (species-plus.js is generated from each harness's
+logo). The harness icons the dialog shows are Herdr's own, from the app's icons/ folder.
+
+The design follows vaibhav0806/herdr-codex-search (a Codex-only thread search for Herdr): an FTS5
+index built by a stdlib Python helper, results beside a preview, Resume in a new tab. No code from
+it is included. The Kiro readers follow the storage notes of mxmehl/kiro-cli-history; the Cursor
+store.db reader follows xurl-core's notes on that format.
+
+Claude, Codex, Antigravity, Kiro, Cursor, Hermes, OpenCode, Pi, Gemini, Copilot and Ollama are
+trademarks of their owners and are named only to say whose history is read.
