@@ -4,6 +4,8 @@ A Spotlight-style dialog that searches the local conversations of every coding-a
 
 ![Agent Threads](preview.png)
 
+This is the brief for building Agent Threads from an empty folder. The files in this repo are one build of it.
+
 ## What you see
 
 - A 1120 px dialog, 74 % of the window high, in a pixel style: hard 2 px notched frames with a 2 px offset shadow (`#45475a` frame, `#1e1e2e` fill, `#11111b` shadow), JetBrains Mono, bold upper-case labels, Catppuccin Mocha colours. Accent mauve `#cba6f7`.
