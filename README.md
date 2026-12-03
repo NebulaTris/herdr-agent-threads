@@ -1,75 +1,138 @@
-# Agent Threads
+<div align="center">
 
-**Spotlight-style search for every coding agent's conversations, inside [Herdr](https://herdr.dev).**
+# 🔎 Agent Threads
 
-Search what you and your agents said, preview the thread, and press Enter to pick it back up, whichever harness it was in.
+**Spotlight for every coding agent's conversations, inside Herdr.**
 
-![Agent Threads with sample conversations](preview.png)
+<img alt="Herdr: mod" src="https://img.shields.io/badge/Herdr-mod-cba6f7?style=flat-square&labelColor=1e1e2e"> <img alt="macOS: ✓" src="https://img.shields.io/badge/macOS-✓-89b4fa?style=flat-square&labelColor=1e1e2e"> <img alt="works with: 11 harnesses" src="https://img.shields.io/badge/works%20with-11%20harnesses-89b4fa?style=flat-square&labelColor=1e1e2e"> <img alt="data: 100% local" src="https://img.shields.io/badge/data-100%%20local-a6e3a1?style=flat-square&labelColor=1e1e2e"> <img alt="license: MIT" src="https://img.shields.io/badge/license-MIT-f9e2af?style=flat-square&labelColor=1e1e2e">
 
-*The preview uses made-up conversations (`docs/make-demo.py`). No real history is in this repository.*
+<img src="preview.png" alt="Agent Threads" width="820">
 
-## Harnesses
+<sub>The preview uses made-up conversations. No real history is in this repository.</sub>
 
-| Harness | Reads | Enter does |
+</div>
+
+Search what you and your agents said in **Claude Code, Codex, Antigravity, Kiro, Cursor, Hermes, OpenCode, Pi, Gemini CLI, Copilot CLI and Ollama**, preview the thread, and press **Enter** to pick it back up right where it was.
+
+## ✨ What you get
+
+| | | |
 |---|---|---|
-| **Claude Code** | `~/.claude/projects/*/*.jsonl` (`$CLAUDE_CONFIG_DIR`) | `claude --resume <id>` |
-| **Codex** | `~/.codex/state_*.sqlite` and rollouts (`$CODEX_HOME`), archived threads included | `codex resume <id> --no-daemon --cd <folder>` |
-| **Antigravity** | `~/.gemini/antigravity*/brain/*/…/transcript*.jsonl`; the folder comes from the active document | opens the project in Antigravity.app (it can't resume a thread from a terminal) |
-| **Kiro CLI** | 3.0 `~/.kiro/sessions/*/sess_*`, 2.x `~/.kiro/sessions/cli`, and `kiro-cli/data.sqlite3` (`conversations_v2`, `conversations`) | `kiro-cli chat --resume-id <id>` (1.x: `--resume` in its folder) |
-| **Cursor** | CLI chats `~/.cursor/chats/*/*/store.db`; IDE transcripts `~/.cursor/projects/*/agent-transcripts` | `agent --resume <id>`; IDE chats open the project in Cursor |
-| **Hermes** | `~/.hermes/state.db` | `hermes --resume <id>` |
-| **OpenCode** | `~/.local/share/opencode/opencode.db` and the older `storage/` | `opencode <folder> --session <id>` |
-| **Pi, oh-my-pi, omo** | `sessions/*/*.jsonl` in each agent folder | `pi --session <file>`, `omp --resume <file>`, `omo --session <file>` |
-| **Gemini CLI** | `~/.gemini/tmp/*/chats/session-*.json` | `gemini --resume <id>` in the session's project folder (Gemini files sessions under a hash of that folder; Agent Threads finds it by hashing the folders under your home) |
-| **Copilot CLI** | `~/.copilot/session-state` (its event log format is only partly documented: tested on sample data) | `copilot --resume <id>` |
-| **Ollama** | `~/.ollama/history` (Ollama keeps your prompts, not its replies) | search only |
+| 🔎 | **One search, every harness** | Titles, folders and what you or the agent said all match. The exact phrase ranks first. |
+| 👀 | **Preview before you jump** | The matching messages, rendered as markdown, with who said what and when. |
+| ↩️ | **Resume in one key** | Enter opens the thread in a new tab, in its own folder, with the harness's own resume command. |
+| 🎯 | **Never twice** | If the thread is already running in Herdr, Enter goes to it instead of starting a copy. |
+| 🏷️ | **Filters** | Chips for each harness, **THIS PROJECT** and **2 WEEKS**. |
+| 🔒 | **Private** | Reads each tool's history read-only and keeps its own index owner-only. No network. |
 
-If the thread is already running in a Herdr terminal, Enter goes to it instead of starting a second copy. If it's open outside Herdr, Agent Threads says so and doesn't start it twice (Claude Code's session files and `lsof` tell it which process has it open).
+<details>
+<summary><b>Where it reads each harness</b></summary>
 
-## Install
+| Harness | Reads | Enter runs |
+|---|---|---|
+| Claude Code | `~/.claude/projects/*/*.jsonl` | `claude --resume <id>` |
+| Codex | `~/.codex/state_*.sqlite` and rollouts | `codex resume <id>` |
+| Antigravity | `~/.gemini/antigravity*/brain/…/transcript*.jsonl` | opens the project in Antigravity |
+| Kiro CLI | `~/.kiro/sessions`, `kiro-cli/data.sqlite3` | `kiro-cli chat --resume-id <id>` |
+| Cursor | `~/.cursor/chats/*/*/store.db`, IDE `agent-transcripts` | `agent --resume <id>` |
+| Hermes | `~/.hermes/state.db` | `hermes --resume <id>` |
+| OpenCode | `~/.local/share/opencode/opencode.db` | `opencode --session <id>` |
+| Pi, oh-my-pi, omo | `sessions/*/*.jsonl` | `pi --session <file>` … |
+| Gemini CLI | `~/.gemini/tmp/*/chats/session-*.json` | `gemini --resume <id>` |
+| Copilot CLI | `~/.copilot/session-state` | `copilot --resume <id>` |
+| Ollama | `~/.ollama/history` (prompts only) | search only |
 
-Ask your agent in Herdr:
-
-> Read ~/.config/herdr-app/AGENTS.md, then add this mod: https://github.com/NebulaTris/herdr-agent-threads. Read every file first, keep my existing mods and keys, and check the installed mod.
-
-Or by hand, from this repository's root:
-
-```sh
-home="${HERDR_APP_HOME:-$HOME/.config/herdr-app}"
-test ! -e "$home/mods/agent-threads" && cp -R mods/agent-threads "$home/mods/"
-herdr-app check "$home/mods/agent-threads"
-herdr-app do mod.open --name agent-threads
-```
-
-Then, if `cmd-shift-k` is free in your `keys.json`, merge `keys.json` from here into its `global` section (don't replace your file). It also opens from the command palette: **Agent Threads**.
-
-**Needs:** Herdr (macOS or Linux) and `python3` with SQLite FTS5 (macOS's own Python has it). Standard library only: nothing to `pip install`.
-
-## Use
-
-- Type: titles, folders and what you or the agent said all match. The exact phrase ranks first.
-- Chips filter by harness, **THIS PROJECT** (the folder you're in) or **2 WEEKS**.
-- `↑` `↓` to pick, the right side previews the matching messages, **Enter** resumes. **Esc** closes. **REFRESH** reads what's new.
-
-**For scripts and agents**, a deep link resumes (or focuses) one thread:
+For scripts and agents, a deep link resumes or focuses one thread:
 
 ```sh
 herdr-app do tab.new '{"mod":"agent-threads","props":{"resume":"claude:<session id>"}}'
 ```
+</details>
 
-## Privacy
+## 🚀 Install
 
-Everything stays on your machine. Agent Threads only reads each harness's history (SQLite read-only; a locked database is read from a private copy) and never writes to it. It makes no network requests. Its own index, `<herdr home>/data/agent-threads/threads.sqlite`, holds conversation text, so it's created owner-only (0600). Delete it any time; it's rebuilt. Only user and assistant text is indexed: tool output, injected instructions and slash commands are left out.
-
-## Checks
+**One command** (macOS, with [Herdr App](https://herdr.dev) installed):
 
 ```sh
-python3 -m unittest discover -s mods/agent-threads -p 'test_*.py'   # 14 tests, synthetic history for every harness
-herdr-app check "$PWD/mods/agent-threads"
+curl -fsSL https://raw.githubusercontent.com/NebulaTris/herdr-agent-threads/main/install.sh | sh
 ```
 
-The Claude Code, Codex, Antigravity and OpenCode readers were also checked against a real history: every thread found, message counts identical to an independent reading, previews verbatim, and resumes run end to end. The Kiro and Cursor readers are tested on fixtures shaped like their documented formats.
+It copies `mods/agent-threads` into Herdr and binds **⌘⇧K** (only if that key is free in your `keys.json`), then checks it. No restart: Herdr picks it up live. Running it again updates (your old copy is backed up). [Read the script](install.sh) first if you like.
 
-## Credits
+<details>
+<summary><b>Other ways</b></summary>
 
-The pets come from [Pixel HQ](https://github.com/bnhan2710/pixel-hq) (MIT) via Pixel HQ Plus. The design follows [herdr-codex-search](https://github.com/vaibhav0806/herdr-codex-search). See `mods/agent-threads/NOTICE`.
+**Ask your Herdr agent:**
+
+> Add the Herdr mod at https://github.com/NebulaTris/herdr-agent-threads. Read every file first, keep my existing mods and keys, and check it.
+
+**By hand:**
+
+```sh
+git clone https://github.com/NebulaTris/herdr-agent-threads
+cp -R herdr-agent-threads/mods/agent-threads ~/.config/herdr-app/mods/
+herdr-app check ~/.config/herdr-app/mods/agent-threads
+```
+
+Then add `"cmd-shift-k"` from this repo's `keys.json` to the `global` section of yours.
+</details>
+
+### Needs
+
+- [Herdr App](https://herdr.dev) on macOS or Linux
+- `python3` with SQLite FTS5 (macOS's own Python has it). Standard library only: nothing to `pip install`.
+
+## 🎮 Use
+
+| Do | What happens |
+|---|---|
+| ⌘⇧K | open it (or the palette: **Agent Threads**) |
+| type | search |
+| ↑ ↓ | pick a thread |
+| Enter | resume it, or go to it if it's running |
+| Esc | close |
+| REFRESH | read what's new |
+
+## 🔒 What it runs
+
+Reads each harness's history (SQLite opened read-only; a locked database is read from a private copy) and never writes to it. No network requests. Its index, `~/.config/herdr-app/data/agent-threads/threads.sqlite`, holds conversation text, so it's owner-only (0600); delete it any time and it's rebuilt. Only your messages and the agent's replies are indexed: no tool output, injected instructions or slash commands.
+
+## 🧰 Troubleshooting
+
+| If… | Then… |
+|---|---|
+| A harness is missing | It only shows harnesses with history on this machine. Press **REFRESH** after using one. |
+| A chip turns pink | That harness's history couldn't be read (hover for why); the others still work. Please open an issue with the version. |
+| Enter does nothing for Antigravity / Cursor IDE | They can't resume a chat from a terminal: Enter opens the project in the app instead. |
+
+## 🗑️ Uninstall
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/NebulaTris/herdr-agent-threads/main/install.sh | sh -s -- --uninstall
+```
+
+Moves the mod to `~/.config/herdr-app/backup-mods/` (nothing is deleted) and unbinds only the keys it added.
+
+## 🧩 The family
+
+Small mods that work alone and better together. They come from the Pixel HQ Plus layout for Herdr.
+
+| | Mod | What it does |
+|---|---|---|
+| 🔎 | **Agent Threads** (you're here) | Spotlight for every coding agent's conversations, inside Herdr. |
+| 🏢 | [**Harness HQ**](https://github.com/NebulaTris/herdr-harness-hq) | Every coding-agent harness, as a pixel pet at its desk. |
+| 🌐 | [**Pixel Browser**](https://github.com/NebulaTris/herdr-pixel-browser) | Open your agents' links in a real browser, inside Herdr. |
+| 🐕 | [**Dispatch**](https://github.com/NebulaTris/herdr-dispatch) | Who's stuck, and why. Plus tasks by voice or text. |
+| 🎙️ | [**Voice**](https://github.com/NebulaTris/herdr-voice) | Talk to any CLI agent in Herdr. Local Whisper, one key. |
+
+## 🛠️ For contributors
+
+[`RECIPE.md`](RECIPE.md) is the full brief: what it looks like, how it behaves, what it's built from and what to watch out for. Another agent can rebuild the mod from it.
+
+```sh
+python3 -m unittest discover -s mods/agent-threads -p 'test_*.py'
+```
+
+## 🙏 Credits
+
+The pets come from [Pixel HQ](https://github.com/bnhan2710/pixel-hq) (MIT). The idea grew from [herdr-codex-search](https://github.com/vaibhav0806/herdr-codex-search). Made by [@NebulaTris](https://github.com/NebulaTris) with Claude. MIT licensed.
